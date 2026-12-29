@@ -520,12 +520,12 @@ function renderLockPageHtml(unlockAt, showLeaderboard = false) {
 </html>`;
 }
 
-app.get(["/", "/yeshiva"], (req, res) => {
+app.get("/", (req, res) => {
   const clientIp = req.ip || req.socket.remoteAddress || "unknown";
   if (!isAllowedAdminIp(clientIp)) {
     const status = checkTestLimit(`ip:${clientIp}`);
     if (!status.allowed) {
-      return res.status(429).type("html").send(renderLockPageHtml(status.unlockAt, req.path === "/yeshiva"));
+      return res.status(429).type("html").send(renderLockPageHtml(status.unlockAt, false));
     }
   }
   res.sendFile(path.join(__dirname, "index.html"));
